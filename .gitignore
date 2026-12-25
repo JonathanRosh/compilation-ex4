@@ -1,5 +1,6 @@
 # Build products
 bin/
+bin_test/
 ANALYZER
 *.class
 

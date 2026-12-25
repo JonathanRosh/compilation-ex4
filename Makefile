@@ -17,7 +17,15 @@ MANIFEST_DIR      = ${BASEDIR}/manifest
 JFlex_GENERATED_FILE      = ${SRC_DIR}/Lexer.java
 CUP_GENERATED_FILES       = ${SRC_DIR}/Parser.java ${SRC_DIR}/TokenNames.java
 JFlex_CUP_GENERATED_FILES = ${JFlex_GENERATED_FILE} ${CUP_GENERATED_FILES}
-SRC_FILES                 = ${SRC_DIR}/*.java ${SRC_DIR}/*/*.java
+SRC_FILES                 = ${SRC_DIR}/*.java ${SRC_DIR}/ast/*.java ${SRC_DIR}/types/*.java ${SRC_DIR}/symboltable/*.java ${SRC_DIR}/ir/*.java ${SRC_DIR}/temp/*.java
+# Analysis compiles into ANALYZER only after Amit's VarId and Lev's CFG/engine APIs exist.
+ifneq ($(wildcard ${SRC_DIR}/ir/VarId.java),)
+ifneq ($(wildcard ${SRC_DIR}/cfg/ControlFlowGraph.java),)
+ifneq ($(wildcard ${SRC_DIR}/dfa/DataflowAnalysis.java),)
+SRC_FILES += ${SRC_DIR}/dfa/*.java ${SRC_DIR}/cfg/*.java
+endif
+endif
+endif
 EXTERNAL_JAR_FILES        = ${EXTERNAL_JARS_DIR}/java-cup-11b-runtime.jar
 MANIFEST_FILE             = ${MANIFEST_DIR}/MANIFEST.MF
 
