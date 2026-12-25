@@ -1,0 +1,15 @@
+package ir;
+
+import temp.*;
+
+public class IrCommandStore extends IrCommand
+{
+	String varName;
+	Temp src;
+	
+	public IrCommandStore(String varName, Temp src)
+	{
+		this.src      = src;
+		this.varName = varName;
+	}
+}
