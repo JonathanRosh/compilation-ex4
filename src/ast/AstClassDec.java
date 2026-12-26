@@ -4,6 +4,10 @@ import java.util.HashSet;
 import symboltable.SymbolTable;
 import types.*;
 
+/**
+ * A class definition: name, optional parent class and fields.
+ * Example: class Dog extends Animal { int age; void bark() { ... } }
+ */
 public class AstClassDec extends AstNode {
   public String id1;
   public String id2; // null when there is no EXTENDS

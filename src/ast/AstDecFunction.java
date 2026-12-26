@@ -1,5 +1,11 @@
 package ast;
 
+import temp.*;
+
+/**
+ * [Ex4] A function declaration at the top level. Wraps an AstDecFunc.
+ * Example: void main() { ... }
+ */
 public class AstDecFunction extends AstDec {
   public AstDecFunc func;
 
@@ -25,8 +31,13 @@ public class AstDecFunction extends AstDec {
   }
 
   public types.Type semantMe() {
-    if (func != null) func.semantMe();
+    if (func != null)
+      func.semantMe();
     return null;
+  }
+
+  public Temp irMe() {
+    return func.irMe();
   }
 
 }

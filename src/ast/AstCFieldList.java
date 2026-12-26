@@ -1,5 +1,9 @@
 package ast;
 
+/**
+ * List of the members inside a class body.
+ * Example: int age; void bark() { ... }
+ */
 public class AstCFieldList extends AstNode {
   public AstCField c;
   public AstCFieldList fl;

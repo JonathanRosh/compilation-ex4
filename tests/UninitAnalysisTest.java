@@ -20,7 +20,8 @@ public class UninitAnalysisTest {
   static int fails = 0;
 
   static void check(String name, String got, String expected) {
-    if (expected.equals(got)) System.out.println("PASS " + name);
+    if (expected.equals(got))
+      System.out.println("PASS " + name);
     else {
       fails++;
       System.out.println("FAIL " + name + " expected=[" + expected + "] got=[" + got + "]");
@@ -58,7 +59,8 @@ public class UninitAnalysisTest {
           inN = null;
           for (CfgNode p : n.predecessors()) {
             UninitState predOut = out.get(p);
-            if (predOut == null) predOut = bottom;
+            if (predOut == null)
+              predOut = bottom;
             inN = (inN == null) ? predOut : analysis.join(inN, predOut);
           }
         }
@@ -74,11 +76,13 @@ public class UninitAnalysisTest {
   }
 
   static String format(Set<String> names) {
-    if (names == null || names.isEmpty()) return "!OK";
+    if (names == null || names.isEmpty())
+      return "!OK";
     StringBuilder sb = new StringBuilder();
     boolean first = true;
     for (String name : new TreeSet<String>(names)) {
-      if (!first) sb.append('\n');
+      if (!first)
+        sb.append('\n');
       sb.append(name);
       first = false;
     }
@@ -87,7 +91,8 @@ public class UninitAnalysisTest {
 
   static List<IrCommand> cmds(IrCommand... cs) {
     List<IrCommand> list = new ArrayList<IrCommand>();
-    for (IrCommand c : cs) list.add(c);
+    for (IrCommand c : cs)
+      list.add(c);
     return list;
   }
 
@@ -120,8 +125,7 @@ public class UninitAnalysisTest {
         FakeIr.load(t5, x), FakeIr.load(t6, g), FakeIr.binop(t7, t5, t6),
         FakeIr.constInt(t8), FakeIr.binop(t9, t7, t8), FakeIr.store(z, t9),
         FakeIr.load(t10, x), FakeIr.constInt(t11), FakeIr.binop(t12, t10, t11), FakeIr.store(x, t12),
-        FakeIr.label("Lend")
-    )), "g\ny");
+        FakeIr.label("Lend"))), "g\ny");
 
     // Fig 2: initializer taint
     check("fig2", analyze(cmds(
@@ -132,8 +136,7 @@ public class UninitAnalysisTest {
         FakeIr.load(t5, y), FakeIr.constInt(t6), FakeIr.binop(t7, t5, t6),
         FakeIr.jumpIfEqToZero(t7, "Lend"),
         FakeIr.load(t8, x), FakeIr.constInt(t9), FakeIr.binop(t10, t8, t9), FakeIr.store(z, t10),
-        FakeIr.label("Lend")
-    )), "g\nx\ny");
+        FakeIr.label("Lend"))), "g\nx\ny");
 
     // Fig 3: loop may be skipped
     check("fig3", analyze(cmds(
@@ -147,8 +150,7 @@ public class UninitAnalysisTest {
         FakeIr.load(t8, y), FakeIr.constInt(t9), FakeIr.binop(t10, t8, t9), FakeIr.store(y, t10),
         FakeIr.jump("Lstart"),
         FakeIr.label("Lend"),
-        FakeIr.load(t11, g), FakeIr.printInt(t11)
-    )), "g\nx\ny");
+        FakeIr.load(t11, g), FakeIr.printInt(t11))), "g\nx\ny");
 
     // Fig 4: local x shadows initialized global x
     VarId gx = VarId.global(1, "x");
@@ -157,8 +159,7 @@ public class UninitAnalysisTest {
     check("fig4", analyze(cmds(
         FakeIr.constInt(t1), FakeIr.store(gx, t1),
         FakeIr.uninit(lx),
-        FakeIr.load(t2, lx), FakeIr.store(ly, t2)
-    )), "x");
+        FakeIr.load(t2, lx), FakeIr.store(ly, t2))), "x");
 
     // Fig 5 / TEST_2
     VarId g0 = VarId.global(1, "g0");
@@ -179,8 +180,7 @@ public class UninitAnalysisTest {
         FakeIr.load(t10, y), FakeIr.constInt(t11), FakeIr.binop(t12, t10, t11), FakeIr.store(y, t12),
         FakeIr.jump("Lstart"),
         FakeIr.label("Lend"),
-        FakeIr.load(t1, gFig5), FakeIr.printInt(t1)
-    )), "!OK");
+        FakeIr.load(t1, gFig5), FakeIr.printInt(t1))), "!OK");
 
     // Extra 1: global after main still analyzed before the program ends
     VarId a = VarId.global(1, "a");
@@ -189,8 +189,7 @@ public class UninitAnalysisTest {
     check("global-after-main", analyze(cmds(
         FakeIr.uninit(a),
         FakeIr.constInt(t1), FakeIr.store(dummy, t1),
-        FakeIr.load(t2, a), FakeIr.store(b, t2)
-    )), "a");
+        FakeIr.load(t2, a), FakeIr.store(b, t2))), "a");
 
     // Extra 3: loop local re-tainted every iteration
     check("loop-local", analyze(cmds(
@@ -203,27 +202,23 @@ public class UninitAnalysisTest {
         FakeIr.constInt(t6), FakeIr.store(x, t6),
         FakeIr.load(t7, y), FakeIr.constInt(t8), FakeIr.binop(t9, t7, t8), FakeIr.store(y, t9),
         FakeIr.jump("Lstart"),
-        FakeIr.label("Lend")
-    )), "x");
+        FakeIr.label("Lend"))), "x");
 
     // Extra 5: unused uninitialized local is not reported
     check("unused", analyze(cmds(
         FakeIr.uninit(x),
         FakeIr.constInt(t1), FakeIr.store(y, t1),
-        FakeIr.load(t2, y), FakeIr.printInt(t2)
-    )), "!OK");
+        FakeIr.load(t2, y), FakeIr.printInt(t2))), "!OK");
 
     // Extra 6: no main, only int g;
     check("no-main-uninit", analyze(cmds(
-        FakeIr.uninit(g)
-    )), "!OK");
+        FakeIr.uninit(g))), "!OK");
 
     // Extra 7: no main, int g; int h := g;
     VarId h = VarId.global(2, "h");
     check("no-main-use", analyze(cmds(
         FakeIr.uninit(g),
-        FakeIr.load(t1, g), FakeIr.store(h, t1)
-    )), "g");
+        FakeIr.load(t1, g), FakeIr.store(h, t1))), "g");
 
     // Extra 9: Fig 3 with y := 10 still reports x and g, not y
     check("fig3-y-init", analyze(cmds(
@@ -239,9 +234,9 @@ public class UninitAnalysisTest {
         FakeIr.load(t9, y), FakeIr.constInt(t10), FakeIr.binop(t11, t9, t10), FakeIr.store(y, t11),
         FakeIr.jump("Lstart"),
         FakeIr.label("Lend"),
-        FakeIr.load(t12, g), FakeIr.printInt(t12)
-    )), "g\nx");
+        FakeIr.load(t12, g), FakeIr.printInt(t12))), "g\nx");
 
-    if (fails != 0) System.exit(1);
+    if (fails != 0)
+      System.exit(1);
   }
 }

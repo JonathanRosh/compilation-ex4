@@ -2,6 +2,16 @@ package ast;
 
 import types.*;
 
+import java.time.ZoneId;
+
+import ir.*;
+import symboltable.VarKind;
+import temp.*;
+
+/**
+ * [Ex4] Assignment of an expression to an existing variable.
+ * Example: x := y + 1;
+ */
 public class AstStmtAssign extends AstStmt {
   /***************/
   /* var := exp */
@@ -65,7 +75,24 @@ public class AstStmtAssign extends AstStmt {
   public Type semantMe() {
     Type lhs = var.semantMe();
     Type rhs = exp.semantMe();
-    if (!Type.canAssign(rhs, lhs)) throw new SemanticError(line);
+    if (!Type.canAssign(rhs, lhs))
+      throw new SemanticError(line);
     return null;
+  }
+
+  public Temp irMe() {
+    if (var instanceof AstVarSimple) {
+      Temp t = exp.irMe();
+      AstVarSimple variable = (AstVarSimple) var;
+      VarId v = from_kind_and_index(variable.varKind, variable.varIndex, variable.name);
+      IrCommand cmd = new IrCommandStore(v, t);
+      Ir.getInstance().AddIrCommand(cmd);
+      return t;
+
+    } else {
+
+      throw new IllegalArgumentException("not in the Ex4 subset");
+    }
+
   }
 }

@@ -3,7 +3,15 @@ package ast;
 import symboltable.SymbolTable;
 import symboltable.SymbolTableEntry;
 import types.*;
+import temp.*;
+import ir.*;
 
+/**
+ * [Ex4] The call itself. var is the object (null for a plain function), id the
+ * function name,
+ * exp the first argument and expl the other arguments.
+ * Examples: PrintInt(x) d.setAge(3) (Ex4 only has PrintInt)
+ */
 public class AstCallExp extends AstNode {
 
   public AstVar var;
@@ -54,13 +62,16 @@ public class AstCallExp extends AstNode {
     TypeFunction func;
     if (var == null) {
       SymbolTableEntry e = SymbolTable.getInstance().findEntry(id);
-      if (e == null || !(e.type instanceof TypeFunction)) throw new SemanticError(line);
+      if (e == null || !(e.type instanceof TypeFunction))
+        throw new SemanticError(line);
       func = (TypeFunction) e.type;
     } else {
       Type recv = var.semantMe();
-      if (recv == null || !recv.isClass()) throw new SemanticError(line);
+      if (recv == null || !recv.isClass())
+        throw new SemanticError(line);
       Type member = ((TypeClass) recv).findMemberType(id);
-      if (!(member instanceof TypeFunction)) throw new SemanticError(line);
+      if (!(member instanceof TypeFunction))
+        throw new SemanticError(line);
       func = (TypeFunction) member;
     }
     checkArgs(func);
@@ -70,7 +81,8 @@ public class AstCallExp extends AstNode {
   private void checkArgs(TypeFunction func) {
     TypeList formal = func.params;
     if (exp == null) {
-      if (formal != null) throw new SemanticError(line);
+      if (formal != null)
+        throw new SemanticError(line);
       return;
     }
     if (formal == null || !Type.canAssign(exp.semantMe(), formal.head)) {
@@ -83,7 +95,24 @@ public class AstCallExp extends AstNode {
       }
       formal = formal.tail;
     }
-    if (formal != null) throw new SemanticError(line);
+    if (formal != null)
+      throw new SemanticError(line);
+  }
+
+  public Temp irMe() {
+    // in this subset of L, we are only expecting printInt, which has only one
+    // argument.
+    // so we are expecting expl to be null, we also do not need to save a the return
+    // value, because there is no return value.
+    if (expl == null) {
+      Temp t = exp.irMe();
+      IrCommand cmd = new IrCommandPrintInt(t);
+      Ir.getInstance().AddIrCommand(cmd);
+      return t;
+    } else {
+      throw new IllegalArgumentException("not in the Ex4 subset");
+    }
+
   }
 
 }

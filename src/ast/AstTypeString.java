@@ -2,6 +2,10 @@ package ast;
 
 import types.*;
 
+/**
+ * The type string.
+ * Example: the "string" in string s;
+ */
 public class AstTypeString extends AstType {
 
   public AstTypeString(int line) {

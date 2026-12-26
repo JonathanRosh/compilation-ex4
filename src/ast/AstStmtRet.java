@@ -3,6 +3,10 @@ package ast;
 import symboltable.SymbolTable;
 import types.*;
 
+/**
+ * A return statement (exp is null if no value is returned).
+ * Examples: return;    return x + 1;
+ */
 public class AstStmtRet extends AstStmt {
   public AstExp exp;
 

@@ -2,6 +2,10 @@ package ast;
 
 import types.*;
 
+/**
+ * Assignment of a "new" expression to an existing variable.
+ * Examples: d := new Dog;    a := new int[10];
+ */
 public class AstStmtNewAssign extends AstStmt {
   /***************/
   /* var := exp */

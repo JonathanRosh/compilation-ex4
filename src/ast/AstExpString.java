@@ -2,6 +2,10 @@ package ast;
 
 import types.*;
 
+/**
+ * A string literal.
+ * Example: "hello"
+ */
 public class AstExpString extends AstExp {
   public String value;
 

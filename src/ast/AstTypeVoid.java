@@ -2,6 +2,10 @@ package ast;
 
 import types.*;
 
+/**
+ * [Ex4] The type void.
+ * Example: the "void" in void main() { ... }
+ */
 public class AstTypeVoid extends AstType {
 
   public AstTypeVoid(int line) {

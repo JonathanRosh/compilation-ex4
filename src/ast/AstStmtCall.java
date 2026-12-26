@@ -1,5 +1,11 @@
 package ast;
 
+import temp.*;
+
+/**
+ * [Ex4] A function call used as a statement. Wraps an AstCallExp.
+ * Example: PrintInt(x);
+ */
 public class AstStmtCall extends AstStmt {
   public AstCallExp ce;
 
@@ -28,7 +34,12 @@ public class AstStmtCall extends AstStmt {
   }
 
   public types.Type semantMe() {
-    if (ce != null) ce.semantMe();
+    if (ce != null)
+      ce.semantMe();
     return null;
+  }
+
+  public Temp irMe() {
+    return ce.irMe();
   }
 }

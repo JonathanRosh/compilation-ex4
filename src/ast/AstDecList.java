@@ -1,5 +1,9 @@
 package ast;
 
+/**
+ * [Ex4] List of top-level declarations: d is the first, dl is the rest (or null).
+ * Example: int a; int b := 2; void main() { ... }
+ */
 public class AstDecList extends AstNode {
   public AstDec d;
   public AstDecList dl;

@@ -3,6 +3,10 @@ package ast;
 import symboltable.SymbolTable;
 import types.*;
 
+/**
+ * The definition of a named array type: id is the new name, type is the element type.
+ * Example: array IntArray = int[];
+ */
 public class AstTypeArray extends AstNode {
   public String id;
   public AstType type; // element type

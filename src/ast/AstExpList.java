@@ -1,5 +1,9 @@
 package ast;
 
+/**
+ * The call arguments after the first one.
+ * Example: the ", 2, 3" in f(1, 2, 3)
+ */
 public class AstExpList extends AstNode {
 
   public AstExp e;

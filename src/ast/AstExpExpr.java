@@ -1,7 +1,12 @@
 package ast;
 
 import types.Type;
+import temp.*;
 
+/**
+ * [Ex4] An expression in parentheses.
+ * Example: (x + 1)
+ */
 public class AstExpExpr extends AstExp {
   public AstExp exp;
 
@@ -30,5 +35,9 @@ public class AstExpExpr extends AstExp {
 
   public Type semantMe() {
     return exp.semantMe();
+  }
+
+  public Temp irMe() {
+    return exp.irMe();
   }
 }

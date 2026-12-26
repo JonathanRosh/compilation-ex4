@@ -1,72 +1,95 @@
 package ast;
 
-public class AstStmtList extends AstNode
-{
-	/****************/
-	/* DATA MEMBERS */
-	/****************/
-	public AstStmt head;
-	public AstStmtList tail;
+import temp.*;
+import ir.*;
 
-	/******************/
-	/* CONSTRUCTOR(S) */
-	/******************/
-	public AstStmtList(AstStmt head, AstStmtList tail, int line)
-	{
-		this.line = line;
-		/******************************/
-		/* SET A UNIQUE SERIAL NUMBER */
-		/******************************/
-		serialNumber = AstNodeSerialNumber.getFresh();
+/**
+ * [Ex4] List of statements: head is the first, tail is the rest (or null).
+ * Example: x := 1; PrintInt(x);
+ */
+public class AstStmtList extends AstNode {
+  /****************/
+  /* DATA MEMBERS */
+  /****************/
+  public AstStmt head;
+  public AstStmtList tail;
 
-		/***************************************/
-		/* PRINT CORRESPONDING DERIVATION RULE */
-		/***************************************/
-		if (tail != null) System.out.print("====================== stmtList -> stmt stmtList\n");
-		if (tail == null) System.out.print("====================== stmtList -> stmt\n");
+  /******************/
+  /* CONSTRUCTOR(S) */
+  /******************/
+  public AstStmtList(AstStmt head, AstStmtList tail, int line) {
+    this.line = line;
+    /******************************/
+    /* SET A UNIQUE SERIAL NUMBER */
+    /******************************/
+    serialNumber = AstNodeSerialNumber.getFresh();
 
-		/*******************************/
-		/* COPY INPUT DATA MEMBERS ... */
-		/*******************************/
-		this.head = head;
-		this.tail = tail;
-	}
+    /***************************************/
+    /* PRINT CORRESPONDING DERIVATION RULE */
+    /***************************************/
+    if (tail != null)
+      System.out.print("====================== stmtList -> stmt stmtList\n");
+    if (tail == null)
+      System.out.print("====================== stmtList -> stmt\n");
 
-	/******************************************************/
-	/* The printing message for a statement list AST node */
-	/******************************************************/
-	public void printMe()
-	{
-		/**************************************/
-		/* AST NODE TYPE = AST STATEMENT LIST */
-		/**************************************/
-		System.out.print("AST NODE STMT LIST\n");
+    /*******************************/
+    /* COPY INPUT DATA MEMBERS ... */
+    /*******************************/
+    this.head = head;
+    this.tail = tail;
+  }
 
-		/*************************************/
-		/* RECURSIVELY PRINT HEAD + TAIL ... */
-		/*************************************/
-		if (head != null) head.printMe();
-		if (tail != null) tail.printMe();
+  /******************************************************/
+  /* The printing message for a statement list AST node */
+  /******************************************************/
+  public void printMe() {
+    /**************************************/
+    /* AST NODE TYPE = AST STATEMENT LIST */
+    /**************************************/
+    System.out.print("AST NODE STMT LIST\n");
 
-		/**********************************/
-		/* PRINT to AST GRAPHVIZ DOT file */
-		/**********************************/
-		AstGraphviz.getInstance().logNode(
-				serialNumber,
-			"STMT\nLIST\n");
-		
-		/****************************************/
-		/* PRINT Edges to AST GRAPHVIZ DOT file */
-		/****************************************/
-		if (head != null) AstGraphviz.getInstance().logEdge(serialNumber,head.serialNumber);
-		if (tail != null) AstGraphviz.getInstance().logEdge(serialNumber,tail.serialNumber);
-	}
+    /*************************************/
+    /* RECURSIVELY PRINT HEAD + TAIL ... */
+    /*************************************/
+    if (head != null)
+      head.printMe();
+    if (tail != null)
+      tail.printMe();
 
-	public types.Type semantMe()
-	{
-		if (head != null) head.semantMe();
-		if (tail != null) tail.semantMe();
-		return null;
-	}
-	
+    /**********************************/
+    /* PRINT to AST GRAPHVIZ DOT file */
+    /**********************************/
+    AstGraphviz.getInstance().logNode(
+        serialNumber,
+        "STMT\nLIST\n");
+
+    /****************************************/
+    /* PRINT Edges to AST GRAPHVIZ DOT file */
+    /****************************************/
+    if (head != null)
+      AstGraphviz.getInstance().logEdge(serialNumber, head.serialNumber);
+    if (tail != null)
+      AstGraphviz.getInstance().logEdge(serialNumber, tail.serialNumber);
+  }
+
+  public types.Type semantMe() {
+    if (head != null)
+      head.semantMe();
+    if (tail != null)
+      tail.semantMe();
+    return null;
+  }
+
+  public Temp irMe() {
+    if (head != null) {
+      head.irMe();
+    }
+
+    if (tail != null) {
+      tail.irMe();
+    }
+    return null;
+
+  }
+
 }
