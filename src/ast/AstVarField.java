@@ -2,6 +2,10 @@ package ast;
 
 import types.*;
 
+/**
+ * Access to a field of an object.
+ * Example: d.age
+ */
 public class AstVarField extends AstVar
 {
 	public AstVar var;

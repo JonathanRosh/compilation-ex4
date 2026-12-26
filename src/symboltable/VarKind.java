@@ -7,8 +7,8 @@ package symboltable;
  * FIELD is recorded for class members but not indexed yet (ex4 prep).
  */
 public enum VarKind {
-	GLOBAL,
-	PARAM,
-	LOCAL,
-	FIELD
+  GLOBAL,
+  PARAM,
+  LOCAL,
+  FIELD
 }

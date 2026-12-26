@@ -1,5 +1,9 @@
 package ast;
 
+/**
+ * A data field inside a class.
+ * Example: the "int age;" in class Dog { int age; }
+ */
 public class AstCFieldVar extends AstCField {
   public AstDecVar v;
 

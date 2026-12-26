@@ -2,6 +2,10 @@ package ast;
 
 import types.*;
 
+/**
+ * A "new" expression, for an object or an array.
+ * Examples: new Dog    new int[10]
+ */
 public class AstNewExp extends AstNode {
 
   public AstType type;

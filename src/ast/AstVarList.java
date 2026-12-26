@@ -3,6 +3,10 @@ package ast;
 import symboltable.VarKind;
 import types.*;
 
+/**
+ * The function parameters after the first one.
+ * Example: the ", int b, int c" in int f(int a, int b, int c) { ... }
+ */
 public class AstVarList extends AstNode {
   public AstType type;
   public String var;

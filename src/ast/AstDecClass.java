@@ -1,5 +1,9 @@
 package ast;
 
+/**
+ * A class declaration at the top level. Wraps an AstClassDec.
+ * Example: class Dog extends Animal { int age; }
+ */
 public class AstDecClass extends AstDec {
   public AstClassDec cl;
 

@@ -1,5 +1,9 @@
 package ast;
 
+/**
+ * An array type declaration at the top level. Wraps an AstTypeArray.
+ * Example: array IntArray = int[];
+ */
 public class AstDecArray extends AstDec {
   public AstTypeArray arr;
 

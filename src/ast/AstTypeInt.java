@@ -2,6 +2,10 @@ package ast;
 
 import types.*;
 
+/**
+ * [Ex4] The type int.
+ * Example: the "int" in int x;
+ */
 public class AstTypeInt extends AstType {
 
   public AstTypeInt(int line) {

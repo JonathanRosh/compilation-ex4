@@ -3,6 +3,10 @@ package ast;
 import symboltable.SymbolTable;
 import types.*;
 
+/**
+ * A variable declaration initialized with "new".
+ * Examples: Dog d := new Dog;    IntArray a := new int[10];
+ */
 public class AstDecVarNew extends AstDecVar {
 
   public AstType type;

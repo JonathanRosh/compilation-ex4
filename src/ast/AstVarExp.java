@@ -2,6 +2,10 @@ package ast;
 
 import types.*;
 
+/**
+ * Access to an array element. This is the class the parser creates.
+ * Example: a[i + 1]
+ */
 public class AstVarExp extends AstVar {
   public AstVar var;
   public AstExp e;

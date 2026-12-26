@@ -5,7 +5,13 @@ import symboltable.SymbolTable;
 import symboltable.SymbolTableEntry;
 import symboltable.VarKind;
 import types.*;
+import temp.*;
 
+/**
+ * [Ex4] A function or method: return type, name, parameters and body.
+ * id2 is the first parameter, vl the other parameters, sl the body.
+ * Example: int add(int a, int b) { return a + b; } (Ex4 only has void main())
+ */
 public class AstDecFunc extends AstNode {
   public AstType type1;
   public String id1;
@@ -74,7 +80,8 @@ public class AstDecFunc extends AstNode {
     boolean isMethod = st.inClassScope();
 
     Type ret = type1.semantMe();
-    if (ret == null) throw new SemanticError(line);
+    if (ret == null)
+      throw new SemanticError(line);
 
     TypeList params = null;
     TypeList last = null;
@@ -82,13 +89,15 @@ public class AstDecFunc extends AstNode {
 
     if (id2 != null) {
       Type pt = paramType(type2);
-      if (!names.add(id2)) throw new SemanticError(type2.line);
+      if (!names.add(id2))
+        throw new SemanticError(type2.line);
       params = new TypeList(pt, null);
       last = params;
     }
     for (AstVarList it = vl; it != null; it = it.vl) {
       Type pt = paramType(it.type);
-      if (!names.add(it.var)) throw new SemanticError(it.line);
+      if (!names.add(it.var))
+        throw new SemanticError(it.line);
       TypeList node = new TypeList(pt, null);
       if (last == null) {
         params = node;
@@ -106,12 +115,14 @@ public class AstDecFunc extends AstNode {
           && existing instanceof TypeFunction
           && ((TypeFunction) existing).returnType == ret
           && Type.sameParams(((TypeFunction) existing).params, params);
-      if (!legalOverride) throw new SemanticError(line);
+      if (!legalOverride)
+        throw new SemanticError(line);
       st.inheritedNames.remove(id1);
     }
 
     fn = new TypeFunction(ret, id1, params);
-    if (isMethod) st.currentClass.addMember(id1, fn);
+    if (isMethod)
+      st.currentClass.addMember(id1, fn);
     st.enter(id1, fn);
   }
 
@@ -124,7 +135,8 @@ public class AstDecFunc extends AstNode {
 
     TypeList pt = fn.params;
     if (id2 != null) {
-      if (st.findInCurrentScope(id2) != null) throw new SemanticError(type2.line);
+      if (st.findInCurrentScope(id2) != null)
+        throw new SemanticError(type2.line);
       st.enter(id2, pt.head);
       SymbolTableEntry e = st.findEntry(id2);
       int idx = st.nextParamIndex();
@@ -135,7 +147,8 @@ public class AstDecFunc extends AstNode {
       pt = pt.tail;
     }
     for (AstVarList it = vl; it != null; it = it.vl) {
-      if (st.findInCurrentScope(it.var) != null) throw new SemanticError(it.line);
+      if (st.findInCurrentScope(it.var) != null)
+        throw new SemanticError(it.line);
       st.enter(it.var, pt.head);
       SymbolTableEntry e = st.findEntry(it.var);
       int idx = st.nextParamIndex();
@@ -146,15 +159,21 @@ public class AstDecFunc extends AstNode {
       pt = pt.tail;
     }
 
-    if (sl != null) sl.semantMe();
+    if (sl != null)
+      sl.semantMe();
     st.endScope();
     st.currentFunction = prev;
   }
 
   private Type paramType(AstType t) {
     Type pt = t.semantMe();
-    if (pt == null || pt == TypeVoid.getInstance()) throw new SemanticError(t.line);
+    if (pt == null || pt == TypeVoid.getInstance())
+      throw new SemanticError(t.line);
     return pt;
+  }
+
+  public Temp irMe() {
+    return sl.irMe();
   }
 
 }

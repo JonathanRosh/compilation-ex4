@@ -2,6 +2,10 @@ package ast;
 
 import types.*;
 
+/**
+ * The nil literal.
+ * Example: the "nil" in d := nil;
+ */
 public class AstExpNil extends AstExp {
 
   public AstExpNil(int line) {

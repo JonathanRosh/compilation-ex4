@@ -1,5 +1,12 @@
 package ast;
 
+import temp.*;
+
+/**
+ * [Ex4] A variable declaration used as a statement, i.e. a local. Wraps an
+ * AstDecVar.
+ * Example: int x := 5; (inside a function)
+ */
 public class AstStmtVar extends AstStmt {
   public AstDecVar var;
 
@@ -28,7 +35,12 @@ public class AstStmtVar extends AstStmt {
   }
 
   public types.Type semantMe() {
-    if (var != null) var.semantMe();
+    if (var != null)
+      var.semantMe();
     return null;
+  }
+
+  public Temp irMe() {
+    return var.irMe();
   }
 }

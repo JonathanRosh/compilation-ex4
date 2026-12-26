@@ -3,6 +3,10 @@ package ast;
 import symboltable.SymbolTable;
 import types.*;
 
+/**
+ * A type referred to by its name (a class or an array type).
+ * Example: the "Dog" in Dog d;
+ */
 public class AstTypeSimple extends AstType {
 
   public String s;

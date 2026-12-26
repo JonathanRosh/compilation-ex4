@@ -2,6 +2,10 @@ package ast;
 
 import types.Type;
 
+/**
+ * A function call used as a value. Wraps an AstCallExp.
+ * Example: the "add(1, 2)" in x := add(1, 2);
+ */
 public class AstExpCall extends AstExp {
   AstCallExp ce;
 

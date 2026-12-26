@@ -1,5 +1,12 @@
 package ast;
 
+import temp.*;
+
+/**
+ * [Ex4] A variable declaration at the top level, i.e. a global. Wraps an
+ * AstDecVar.
+ * Example: int g := 5; (outside any function)
+ */
 public class AstDecBasic extends AstDec {
   public AstDecVar vd;
 
@@ -25,8 +32,13 @@ public class AstDecBasic extends AstDec {
   }
 
   public types.Type semantMe() {
-    if (vd != null) vd.semantMe();
+    if (vd != null)
+      vd.semantMe();
     return null;
+  }
+
+  public Temp irMe() {
+    return vd.irMe();
   }
 
 }

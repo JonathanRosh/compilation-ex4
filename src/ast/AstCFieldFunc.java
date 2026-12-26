@@ -1,5 +1,9 @@
 package ast;
 
+/**
+ * A method inside a class.
+ * Example: the "void bark() { ... }" in class Dog { void bark() { ... } }
+ */
 public class AstCFieldFunc extends AstCField {
   public AstDecFunc f;
 
