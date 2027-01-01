@@ -8,4 +8,5 @@ Class-Path: ./external_jars/java-cup-11b-runtime.jar
   ./bin/ir/*.class
   ./bin/temp/*.class
   ./bin/dfa/*.class
+  ./bin/cfg/*.class
 Main-Class: Main

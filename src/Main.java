@@ -1,5 +1,13 @@
 import ast.*;
+import cfg.ControlFlowGraph;
+import dfa.ChaoticIterations;
+import dfa.UninitAnalysis;
+import dfa.UninitState;
+import ir.Ir;
 import java.io.*;
+import java.util.Map;
+import java.util.Set;
+import cfg.CfgNode;
 
 public class Main {
   static public void main(String argv[]) {
@@ -17,7 +25,7 @@ public class Main {
       try {
         ast = (AstProg) p.parse().value;
         ast.semantMe();
-        result = "OK";
+        result = analyze(ast);
       } catch (SemanticError e) {
         result = "ERROR(" + e.line + ")";
       } catch (Lexer.LexicalError e) {
@@ -41,6 +49,28 @@ public class Main {
     } catch (Exception e) {
       e.printStackTrace();
     }
+  }
+
+  private static String analyze(AstProg ast) {
+    Ir.reset();
+    ast.irMe();
+    ControlFlowGraph cfg = ControlFlowGraph.build(Ir.commands());
+    UninitAnalysis analysis = new UninitAnalysis(cfg);
+    Map<CfgNode, UninitState> in = ChaoticIterations.run(cfg, analysis);
+    Set<String> names = analysis.reportedNames(cfg, in);
+    return format(names);
+  }
+
+  private static String format(Set<String> names) {
+    if (names == null || names.isEmpty()) return "!OK";
+    StringBuilder sb = new StringBuilder();
+    boolean first = true;
+    for (String name : names) {
+      if (!first) sb.append('\n');
+      sb.append(name);
+      first = false;
+    }
+    return sb.toString();
   }
 
   private static void SymbolTableReset() {
